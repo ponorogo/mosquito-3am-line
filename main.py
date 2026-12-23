@@ -9,10 +9,11 @@ to entry.txt in the output directory.
 import os
 import sys
 
-LINE = (
-    "3:18 a.m., couch arm: your snoring mouth was my runway; "
-    "I bit your lower lip. Airport closed."
+ENTRY = (
+    "3:41 a.m. by your wife's pillow, I bit your left shoulder blade"
+    "—she heard me first, played dead."
 )
+LINE = ENTRY
 
 
 def validate(line: str) -> None:
@@ -25,17 +26,17 @@ def validate(line: str) -> None:
     if not line.strip():
         raise ValueError("entry must not be only whitespace")
     # The brief requires all three: time, place in the room, bite spot.
-    for token in ("3:18 a.m.", "couch", "lower lip"):
+    for token in ("3:41 a.m.", "wife's pillow", "left shoulder blade"):
         if token not in line:
             raise ValueError(f"entry is missing required detail: {token}")
 
 
 def main() -> int:
-    validate(LINE)
+    validate(ENTRY)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(ENTRY)
     return 0
 
 
